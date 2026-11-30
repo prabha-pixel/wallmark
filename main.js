@@ -974,7 +974,7 @@ function initPreloader() {
     return;
   }
 
-  const minDisplayMs = 1500;
+  const minDisplayMs = 2400;
   const start = performance.now();
 
   const onReady = () => {
@@ -988,6 +988,6 @@ function initPreloader() {
   } else {
     window.addEventListener('load', onReady, { once: true });
     // Safety fallback so preloader never blocks even if slow external asset hangs
-    setTimeout(dismiss, 2200);
+    setTimeout(dismiss, 3200);
   }
 }
