@@ -5008,3 +5008,179 @@ main,
   }
 }
 
+/* =============================================================
+   PREMIUM ANIMATED LOGO PRELOADER SCREEN
+============================================================== */
+.wm-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #0b1e36;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.65s ease;
+}
+
+.wm-preloader.is-loaded {
+  opacity: 0;
+  transform: scale(1.03) translateY(-10px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.wm-preloader-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 15%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 15%, transparent 72%);
+  animation: wmPreloaderGridIn 1.2s ease-out forwards;
+}
+
+.wm-preloader-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 340px;
+  width: 100%;
+}
+
+.wm-preloader-logo-card {
+  position: relative;
+  background: #ffffff;
+  padding: 18px 28px;
+  border-radius: 14px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(56, 189, 248, 0.25);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(18px) scale(0.94);
+  animation: wmPreloaderLogoIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+}
+
+.wm-preloader-logo {
+  height: 62px;
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+  display: block;
+}
+
+.wm-preloader-sheen {
+  position: absolute;
+  top: -50%;
+  left: -80%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.14) 35%,
+    rgba(255, 255, 255, 0.75) 50%,
+    rgba(56, 189, 248, 0.14) 65%,
+    transparent 100%
+  );
+  transform: rotate(26deg);
+  animation: wmPreloaderSheen 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+}
+
+.wm-preloader-track {
+  width: 210px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 22px;
+  opacity: 0;
+  animation: wmPreloaderFadeIn 0.4s ease 0.2s forwards;
+}
+
+.wm-preloader-bar {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #174AB8 0%, #38bdf8 65%, #4ADE80 100%);
+  animation: wmPreloaderFill 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+.wm-preloader-tagline {
+  margin-top: 14px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #93c5fd;
+  text-align: center !important;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: wmPreloaderFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.32s forwards;
+}
+
+@keyframes wmPreloaderGridIn {
+  0% { opacity: 0; transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes wmPreloaderLogoIn {
+  0% { opacity: 0; transform: translateY(18px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes wmPreloaderSheen {
+  0% { left: -80%; }
+  100% { left: 140%; }
+}
+
+@keyframes wmPreloaderFadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes wmPreloaderFill {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+@keyframes wmPreloaderFadeUp {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .wm-preloader-logo-card {
+    padding: 14px 22px;
+  }
+  .wm-preloader-logo {
+    height: 50px;
+    max-width: 200px;
+  }
+  .wm-preloader-tagline {
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-preloader,
+  .wm-preloader-grid,
+  .wm-preloader-logo-card,
+  .wm-preloader-sheen,
+  .wm-preloader-track,
+  .wm-preloader-bar,
+  .wm-preloader-tagline {
+    animation: none !important;
+    transition: opacity 0.2s ease !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+

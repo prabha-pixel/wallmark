@@ -4,6 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initPreloader();
   initMobileNav();
   initSearch();
   initQuoteModal();
@@ -946,4 +947,47 @@ function initWallmarkLiveBoxAnimations() {
       glare.style.transition = `opacity ${speed}ms ease-out`;
     });
   });
+}
+
+/* =============================================================
+   11. PREMIUM ANIMATED LOGO PRELOADER
+   Smoothly animates company logo then transitions seamlessly into homepage
+============================================================== */
+function initPreloader() {
+  const preloader = document.getElementById('wm-preloader');
+  if (!preloader) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let dismissed = false;
+
+  const dismiss = () => {
+    if (dismissed) return;
+    dismissed = true;
+    preloader.classList.add('is-loaded');
+    setTimeout(() => {
+      preloader.style.display = 'none';
+    }, 700);
+  };
+
+  if (reducedMotion) {
+    dismiss();
+    return;
+  }
+
+  const minDisplayMs = 1150;
+  const start = performance.now();
+
+  const onReady = () => {
+    const elapsed = performance.now() - start;
+    const remaining = Math.max(0, minDisplayMs - elapsed);
+    setTimeout(dismiss, remaining);
+  };
+
+  if (document.readyState === 'complete') {
+    onReady();
+  } else {
+    window.addEventListener('load', onReady, { once: true });
+    // Safety fallback so preloader never blocks even if slow external asset hangs
+    setTimeout(dismiss, 2200);
+  }
 }
