@@ -5068,6 +5068,7 @@ main,
 }
 
 .cad-line {
+  stroke: #000000;
   stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -5075,11 +5076,6 @@ main,
   stroke-dashoffset: 1200;
   animation: wmCadDraw 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-
-.cad-blue { stroke: #174AB8; }
-.cad-green { stroke: #307636; animation-delay: 0.08s; }
-.cad-red { stroke: #CF3939; animation-delay: 0.16s; }
-.cad-dark { stroke: #0b1e36; animation-delay: 0.12s; }
 
 /* Phase 2: Original Full Logo Materializing Cleanly (Zero Clipping) */
 .wm-preloader-logo {
