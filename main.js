@@ -974,7 +974,7 @@ function initPreloader() {
     return;
   }
 
-  const minDisplayMs = 1150;
+  const minDisplayMs = 1500;
   const start = performance.now();
 
   const onReady = () => {

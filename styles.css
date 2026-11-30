@@ -5009,140 +5009,130 @@ main,
 }
 
 /* =============================================================
-   PREMIUM ANIMATED LOGO PRELOADER SCREEN
+   PREMIUM ANIMATED LOGO PRELOADER SCREEN (BIG FULL LOGO)
 ============================================================== */
 .wm-preloader {
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: #0b1e36;
+  background: #f8fafc;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  gap: clamp(1.1rem, 2.8vw, 1.8rem);
+  padding: 2rem;
   overflow: hidden;
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              visibility 0.65s ease;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.6s ease;
 }
 
 .wm-preloader.is-loaded {
   opacity: 0;
-  transform: scale(1.03) translateY(-10px);
+  transform: scale(1.04);
   visibility: hidden;
   pointer-events: none;
 }
 
-.wm-preloader-grid {
+.wm-preloader-halo {
   position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 15%, transparent 72%);
-  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 15%, transparent 72%);
-  animation: wmPreloaderGridIn 1.2s ease-out forwards;
+  width: clamp(260px, 60vw, 460px);
+  height: clamp(260px, 60vw, 460px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(23, 74, 184, 0.14) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 72%);
+  pointer-events: none;
+  animation: wmSplashHalo 2.2s ease-in-out infinite alternate;
 }
 
-.wm-preloader-inner {
+.wm-preloader-mark {
   position: relative;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  max-width: 340px;
-  width: 100%;
-}
-
-.wm-preloader-logo-card {
-  position: relative;
-  background: #ffffff;
-  padding: 18px 28px;
-  border-radius: 14px;
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(56, 189, 248, 0.25);
+  width: clamp(230px, 56vw, 370px);
+  height: clamp(250px, 56vh, 410px);
+  display: grid;
+  place-items: center;
   overflow: hidden;
-  opacity: 0;
-  transform: translateY(18px) scale(0.94);
-  animation: wmPreloaderLogoIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+  animation:
+    wmSplashPopIn 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    wmSplashFloat 2.4s ease-in-out 0.85s infinite;
 }
 
 .wm-preloader-logo {
-  height: 62px;
-  width: auto;
-  max-width: 240px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   display: block;
+  filter: drop-shadow(0 22px 42px rgba(2, 48, 159, 0.15));
 }
 
 .wm-preloader-sheen {
   position: absolute;
-  top: -50%;
-  left: -80%;
-  width: 50%;
-  height: 200%;
+  top: -40%;
+  left: -90%;
+  width: 55%;
+  height: 180%;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(56, 189, 248, 0.14) 35%,
-    rgba(255, 255, 255, 0.75) 50%,
-    rgba(56, 189, 248, 0.14) 65%,
+    rgba(255, 255, 255, 0.15) 30%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(56, 189, 248, 0.22) 70%,
     transparent 100%
   );
-  transform: rotate(26deg);
-  animation: wmPreloaderSheen 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+  transform: rotate(25deg);
+  pointer-events: none;
+  animation: wmPreloaderSheen 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
 }
 
 .wm-preloader-track {
-  width: 210px;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.12);
+  position: relative;
+  z-index: 2;
+  width: clamp(200px, 42vw, 300px);
+  height: 4px;
   border-radius: 999px;
+  background: #e2e8f0;
   overflow: hidden;
-  margin-top: 22px;
-  opacity: 0;
-  animation: wmPreloaderFadeIn 0.4s ease 0.2s forwards;
+  margin-top: 0.4rem;
 }
 
 .wm-preloader-bar {
-  width: 0%;
+  display: block;
   height: 100%;
+  width: 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, #174AB8 0%, #38bdf8 65%, #4ADE80 100%);
-  animation: wmPreloaderFill 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+  background: linear-gradient(90deg, #174AB8 0%, #38bdf8 65%, #307636 100%);
+  animation: wmPreloaderFill 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
 }
 
-.wm-preloader-tagline {
-  margin-top: 14px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: #93c5fd;
-  text-align: center !important;
-  opacity: 0;
-  transform: translateY(8px);
-  animation: wmPreloaderFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.32s forwards;
+@keyframes wmSplashPopIn {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateX(12deg) translateY(28px) scale(0.84);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(-2deg) translateY(-4px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translateY(0) scale(1);
+  }
 }
 
-@keyframes wmPreloaderGridIn {
-  0% { opacity: 0; transform: scale(1.06); }
-  100% { opacity: 1; transform: scale(1); }
+@keyframes wmSplashFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
 }
 
-@keyframes wmPreloaderLogoIn {
-  0% { opacity: 0; transform: translateY(18px) scale(0.94); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+@keyframes wmSplashHalo {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  100% { transform: scale(1.12); opacity: 1; }
 }
 
 @keyframes wmPreloaderSheen {
-  0% { left: -80%; }
-  100% { left: 140%; }
-}
-
-@keyframes wmPreloaderFadeIn {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
+  0% { left: -90%; }
+  100% { left: 145%; }
 }
 
 @keyframes wmPreloaderFill {
@@ -5150,37 +5140,20 @@ main,
   100% { width: 100%; }
 }
 
-@keyframes wmPreloaderFadeUp {
-  0% { opacity: 0; transform: translateY(8px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-@media (max-width: 480px) {
-  .wm-preloader-logo-card {
-    padding: 14px 22px;
-  }
-  .wm-preloader-logo {
-    height: 50px;
-    max-width: 200px;
-  }
-  .wm-preloader-tagline {
-    font-size: 0.66rem;
-    letter-spacing: 0.14em;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .wm-preloader,
-  .wm-preloader-grid,
-  .wm-preloader-logo-card,
+  .wm-preloader-halo,
+  .wm-preloader-mark,
   .wm-preloader-sheen,
   .wm-preloader-track,
-  .wm-preloader-bar,
-  .wm-preloader-tagline {
+  .wm-preloader-bar {
     animation: none !important;
     transition: opacity 0.2s ease !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+  .wm-preloader-bar {
+    width: 100% !important;
   }
 }
 
