@@ -5009,18 +5009,18 @@ main,
 }
 
 /* =============================================================
-   PREMIUM ANIMATED LOGO PRELOADER SCREEN (BIG FULL LOGO)
+   CLEAN ANIMATED LOGO PRELOADER SCREEN (SEAMLESS #FFFFFF MATCH)
 ============================================================== */
 .wm-preloader {
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: #f8fafc;
+  background: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(1.1rem, 2.8vw, 1.8rem);
+  gap: clamp(1rem, 2.5vw, 1.5rem);
   padding: 2rem;
   overflow: hidden;
   transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
@@ -5030,19 +5030,9 @@ main,
 
 .wm-preloader.is-loaded {
   opacity: 0;
-  transform: scale(1.04);
+  transform: scale(1.03);
   visibility: hidden;
   pointer-events: none;
-}
-
-.wm-preloader-halo {
-  position: absolute;
-  width: clamp(260px, 60vw, 460px);
-  height: clamp(260px, 60vw, 460px);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(23, 74, 184, 0.14) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 72%);
-  pointer-events: none;
-  animation: wmSplashHalo 2.2s ease-in-out infinite alternate;
 }
 
 .wm-preloader-mark {
@@ -5052,65 +5042,17 @@ main,
   height: auto;
   display: grid;
   place-items: center;
-  padding: 6px;
-  animation: wmSplashFloat 2.6s ease-in-out 1.4s infinite;
+  animation:
+    wmLogoEnter 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    wmLogoPulse 1.8s ease-in-out 0.75s infinite;
 }
 
-/* Phase 1: 2D Architectural CAD Drawing */
-.wm-preloader-cad {
-  position: absolute;
-  inset: 6px;
-  width: calc(100% - 12px);
-  height: calc(100% - 12px);
-  z-index: 3;
-  pointer-events: none;
-  animation: wmCadFadeOut 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.2s forwards;
-}
-
-.cad-line {
-  stroke: #000000;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1200;
-  stroke-dashoffset: 1200;
-  animation: wmCadDraw 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* Phase 2: Original Full Logo Materializing Cleanly (Zero Clipping) */
 .wm-preloader-logo {
-  position: relative;
-  z-index: 2;
   width: 100%;
   height: auto;
   max-height: 66vh;
   object-fit: contain;
   display: block;
-  opacity: 0;
-  transform: scale(0.95);
-  filter: drop-shadow(0 20px 40px rgba(2, 48, 159, 0.14));
-  animation: wmLogoTransformIn 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 1.05s forwards;
-}
-
-.wm-preloader-sheen {
-  position: absolute;
-  top: -40%;
-  left: -90%;
-  width: 55%;
-  height: 180%;
-  z-index: 4;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.15) 30%,
-    rgba(255, 255, 255, 0.72) 50%,
-    rgba(56, 189, 248, 0.22) 70%,
-    transparent 100%
-  );
-  transform: rotate(25deg);
-  pointer-events: none;
-  opacity: 0;
-  animation: wmPreloaderSheen 1.15s cubic-bezier(0.16, 1, 0.3, 1) 1.45s forwards;
 }
 
 .wm-preloader-track {
@@ -5121,7 +5063,6 @@ main,
   border-radius: 999px;
   background: #e2e8f0;
   overflow: hidden;
-  margin-top: 0.4rem;
 }
 
 .wm-preloader-bar {
@@ -5129,49 +5070,24 @@ main,
   height: 100%;
   width: 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, #174AB8 0%, #38bdf8 65%, #307636 100%);
-  animation: wmPreloaderFill 2.25s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+  background: linear-gradient(90deg, #174AB8 0%, #38bdf8 60%, #307636 100%);
+  animation: wmPreloaderFill 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
 }
 
-@keyframes wmCadDraw {
-  0% { stroke-dashoffset: 1200; }
-  100% { stroke-dashoffset: 0; }
-}
-
-@keyframes wmCadFadeOut {
-  0% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.03); }
-}
-
-@keyframes wmLogoTransformIn {
+@keyframes wmLogoEnter {
   0% {
     opacity: 0;
-    transform: scale(0.95);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1.02);
+    transform: translateY(16px) scale(0.88);
   }
   100% {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 
-@keyframes wmSplashFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
-@keyframes wmSplashHalo {
-  0% { transform: scale(0.92); opacity: 0.7; }
-  100% { transform: scale(1.12); opacity: 1; }
-}
-
-@keyframes wmPreloaderSheen {
-  0% { left: -90%; opacity: 0; }
-  20% { opacity: 1; }
-  100% { left: 145%; opacity: 0; }
+@keyframes wmLogoPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
 }
 
 @keyframes wmPreloaderFill {
@@ -5181,21 +5097,11 @@ main,
 
 @media (prefers-reduced-motion: reduce) {
   .wm-preloader,
-  .wm-preloader-halo,
   .wm-preloader-mark,
-  .wm-preloader-cad,
-  .cad-line,
-  .wm-preloader-logo,
-  .wm-preloader-sheen,
   .wm-preloader-track,
   .wm-preloader-bar {
     animation: none !important;
     transition: opacity 0.2s ease !important;
-  }
-  .wm-preloader-cad {
-    display: none !important;
-  }
-  .wm-preloader-logo {
     opacity: 1 !important;
     transform: none !important;
   }
